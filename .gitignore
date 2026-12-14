@@ -8,3 +8,6 @@ venv/
 dbt_packages/
 target/
 package-lock.yml
+dbt_internal_packages/
+dbt.env
+dbt.env

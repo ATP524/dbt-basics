@@ -3,23 +3,42 @@ jaffle_shop:
   outputs:
     dev:
       type: snowflake
-      account: aab46027.us-west-2
-
-      # User/password auth
-      user: dataexpert_student
-      password: DataExpert123!
-
-      role: ALL_USERS_ROLE
-      database: DATAEXPERT_STUDENT
-      warehouse: COMPUTE_WH
+      account: aab46027.us-west-2 #"LYWBBPJ-ODB66944"
+      user: "dataexpert_student"
+      # user = "ATP524"
+      # password = "XXXXXXXXXXXXXXXXXX"
+      #authenticator = "externalbrowser"
+      role: "ALL_USERS_ROLE"
+      warehouse: "COMPUTE_WH"
+      database: "DATAEXPERT_STUDENT"
+      #database = "BOOTCAMP"
       schema: "{{ env_var('DBT_SCHEMA')}}"
       threads: 1
       client_session_keep_alive: False
       query_tag: "{{ env_var('DBT_SCHEMA')}}"
+      # Key-Pair Authentication Settings
+      private_key_path: ~/.ssh/snowflake_rsa_key.p8
+      private_key_passphrase: "{{ env_var('DBT_SNOWFLAKE_PASSPHRASE') }}" # Omit this line if your key is unencrypted
+      # schema = "ATP524"
+
+      # type: snowflake
+      # account: aab46027.us-west-2
+
+      # # User/password auth
+      # user: dataexpert_student
+      # password: DataExpert123!
+
+      # role: ALL_USERS_ROLE
+      # database: DATAEXPERT_STUDENT
+      # warehouse: COMPUTE_WH
+      # schema: "{{ env_var('DBT_SCHEMA')}}"
+      # threads: 1
+      # client_session_keep_alive: False
+      # query_tag: "{{ env_var('DBT_SCHEMA')}}"
 
       # optional
       connect_retries: 0 # default 0
       connect_timeout: 10 # default: 10
       retry_on_database_errors: False # default: false
-      retry_all: False  # default: false
+      retry_all: False # default: false
       reuse_connections: True # default: True if client_session_keep_alive is False, otherwise None
